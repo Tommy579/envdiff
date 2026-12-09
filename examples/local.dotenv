@@ -1,0 +1,10 @@
+# Local configuration with intentional issues for envdiff demo
+# (All tokens below are synthetic test strings, NOT real credentials)
+APP_ENV=production
+APP_PORT=9090
+DATABASE_URL=postgresql://appuser:Sup3rS3cretDBPass99!@db.internal:5432/appdb
+STRIPE_API_KEY=sk_live_51FakeTestKey0000000000000000
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+JWT_SECRET=x9K2mP7qR4vT8wY1zB5nC3fH6jL0sD2a
+DEBUG_MODE=true
+app_log_level=info

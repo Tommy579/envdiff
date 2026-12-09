@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envdiff"
+version = "1.0.0"
+description = "Zero-dependency CLI to lint, diff, and scan dotenv files for leaked secrets."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["dotenv", "env", "diff", "linter", "secrets", "security", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+envdiff = "envdiff.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["envdiff*"]

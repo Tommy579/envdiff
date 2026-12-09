@@ -1,0 +1,9 @@
+# Application template configuration (safe to commit)
+APP_ENV=development
+APP_PORT=8080
+DATABASE_URL=postgresql://appuser:changeme@localhost:5432/appdb
+REDIS_URL=redis://localhost:6379/0
+STRIPE_API_KEY=<YOUR_STRIPE_KEY>
+OPENAI_API_KEY=your_openai_key_here
+JWT_SECRET=change_me_in_production
+FEATURE_BILLING=true

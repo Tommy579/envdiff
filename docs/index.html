@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>envdiff — Lint, diff et scan de secrets pour fichiers dotenv</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#475569;--bd:#e2e8f0;--acc:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+main{max-width:780px;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{margin:0 0 .4rem;font-size:2rem}
+h2{margin:2rem 0 .75rem;font-size:1.25rem;border-bottom:1px solid var(--bd);padding-bottom:.35rem}
+.lead{color:var(--muted);margin-top:0}
+.tag{display:inline-block;font-size:.82rem;background:#e2e8f0;padding:.15rem .55rem;border-radius:4px;margin-right:.35rem}
+pre{background:#0f172a;color:#e2e8f0;padding:.9rem 1rem;border-radius:6px;overflow-x:auto;font-size:.88rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:1.1rem 1.25rem;margin-top:1.5rem}
+.support{border-left:4px solid var(--acc)}
+.btn{display:inline-block;margin-top:.5rem;padding:.55rem 1rem;background:var(--acc);color:#fff;text-decoration:none;border-radius:6px;font-weight:600}
+footer{margin-top:2.5rem;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>envdiff</h1>
+<p class="lead">CLI Python 3 sans dépendance pour valider, comparer et scanner vos fichiers dotenv.</p>
+<p><span class="tag">Python &gt;= 3.9</span><span class="tag">Stdlib pure</span><span class="tag">Licence MIT</span><span class="tag">Hors-ligne</span></p>
+<h2>Le problème</h2>
+<p>Les fichiers de configuration dotenv provoquent souvent des pannes silencieuses ou des fuites :</p>
+<ul>
+<li>Une variable ajoutée au modèle manque en staging ou en CI jusqu'au déploiement.</li>
+<li>Des erreurs de syntaxe, guillemets non fermés ou clés dupliquées passent inaperçus.</li>
+<li>Une clé API (AWS, Stripe, GitHub, OpenAI, Anthropic, mot de passe DB) risque d'être committée par erreur.</li>
+</ul>
+<p><code>envdiff</code> fournit quatre sous-commandes : <code>check</code>, <code>diff</code>, <code>scan</code> et <code>audit</code>. Aucun appel réseau, aucune télémétrie.</p>
+<h2>Exemples d'usage</h2>
+<p>Commandes extraites du <code>README.md</code> :</p>
+<pre><code># 1. Validate syntax &amp; style (--strict fails on warnings)
+python3 -m envdiff check examples/example.dotenv examples/local.dotenv --strict
+
+# 2. Diff two files (values redacted by default; --keys-only checks key parity)
+python3 -m envdiff diff examples/example.dotenv examples/local.dotenv --strict
+
+# 3. Scan for likely committed API keys / secrets
+python3 -m envdiff scan examples/local.dotenv --strict</code></pre>
+<h2>Installation</h2>
+<pre><code># Exécution directe (sans installation, Python &gt;= 3.9)
+python3 -m envdiff --help
+
+# Installation locale optionnelle (expose la commande envdiff)
+pip install --no-build-isolation --no-deps .</code></pre>
+<section class="box support">
+<h2>Soutenir le projet</h2>
+<p><code>envdiff</code> est libre, gratuit et sans fonctionnalité verrouillée. Si l'outil vous est utile, vous pouvez soutenir sa maintenance via Polar :</p>
+<p><a class="btn" href="https://buy.polar.sh/polar_cl_TA69Zh3BFGZY1F5MiC5NeSZ690SgC515qennY4AFC7J" rel="noopener noreferrer">Soutenir sur Polar</a></p>
+</section>
+<h2>Licence</h2>
+<p>Distribué sous licence <strong>MIT</strong> (voir le fichier <code>LICENSE</code> du dépôt). Aucune garantie, aucune promesse de support commercial.</p>
+<footer>envdiff v1.0.0 — Page statique autonome (CSS inline, aucun CDN).</footer>
+</main>
+</body>
+</html>
