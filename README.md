@@ -1,4 +1,7 @@
 # envdiff
+[![PyPI version](https://img.shields.io/pypi/v/envdiff-guard.svg)](https://pypi.org/project/envdiff-guard/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://pypi.org/project/envdiff-guard/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Zero-dependency Python 3 CLI to validate, diff, and scan dotenv configuration files for leaked secrets.**
 
@@ -30,7 +33,19 @@ Environment configuration files silently break deployments and leak credentials:
 
 ## Installation
 
-Python 3.9+ standard library only (zero external dependencies):
+### From PyPI (recommended)
+
+```bash
+pip install envdiff-guard
+```
+
+Once installed, run the CLI directly with `envdiff`:
+
+```bash
+envdiff --version
+```
+
+### Python 3.9+ standard library only (zero external dependencies):
 
 ```bash
 # Run directly (zero install)
